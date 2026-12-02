@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --felt: #1f5c4a; --felt2: #154236; --card: #f4ecd8; --ink: #1b1b2a;
+  --red: #c8372d; --accent: #e8b23a; --text: #f4ecd8;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) { :root { --felt: #16453a; --felt2: #0c2a23; } }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: radial-gradient(ellipse at 50% 30%, var(--felt), var(--felt2));
+  color: var(--text); -webkit-tap-highlight-color: transparent; user-select: none; overflow: hidden;
+}
+.card-back { background: repeating-linear-gradient(45deg, #7b2d3b 0 6px, #5e2030 6px 12px); }
+.hand-card { transition: transform .28s cubic-bezier(.3,1.4,.5,1); }
+@media (prefers-reduced-motion: reduce) { .hand-card { transition: none; } }

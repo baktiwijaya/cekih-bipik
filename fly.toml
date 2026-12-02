@@ -1,0 +1,20 @@
+# Change the app name to something unique, e.g. rummy-yourname.
+app = "rummy-1000"
+primary_region = "sin"          # closest region: run `fly platform regions`
+
+[build]
+
+[env]
+  PORT = "8080"
+
+# Games live in the server's memory, so keep exactly one machine running all the time.
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
